@@ -8,7 +8,7 @@
   let wizkidStarted = false;
 
   function resizeCanvas() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.35 : 1.7);
     width = window.innerWidth; height = window.innerHeight;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -27,7 +27,7 @@
   }
 
   function explode(rocket) {
-    const count = 155 + Math.floor(Math.random() * 85);
+    const count = (width < 700 ? 65 : 100) + Math.floor(Math.random() * (width < 700 ? 25 : 35));
     const baseSpeed = 2.3 + Math.random() * 3.0;
     for (let i = 0; i < count; i++) {
       const angle = Math.PI * 2 * i / count + (Math.random() - .5) * .035;
@@ -47,7 +47,7 @@
       });
     }
     rings.push({ x: rocket.x, y: rocket.y, radius: 2, alpha: .75, hue: rocket.hue });
-    if (Math.random() > .58) {
+    if (Math.random() > .78) {
       const secondary = { x: rocket.x, y: rocket.y, hue: rocket.hue + 25 };
       setTimeout(() => {
         const n = 24;
