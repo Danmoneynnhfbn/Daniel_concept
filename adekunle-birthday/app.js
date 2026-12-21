@@ -3,7 +3,7 @@
   const ctx = canvas.getContext("2d", { alpha: true });
   let width = 0, height = 0, dpr = 1;
   const rockets = [], sparks = [], rings = [];
-  const hues = [4, 28, 45, 190, 218, 278, 322];
+  const hues = [0, 28, 46, 202, 226, 268, 338];
   let frameId = 0, launchTimer = 0, audioContext = null, birthdayPlaying = false, noteTimer = 0;
   let wizkidStarted = false;
 
@@ -27,8 +27,8 @@
   }
 
   function explode(rocket) {
-    const count = 105 + Math.floor(Math.random() * 70);
-    const baseSpeed = 1.4 + Math.random() * 2.6;
+    const count = 155 + Math.floor(Math.random() * 85);
+    const baseSpeed = 2.3 + Math.random() * 3.0;
     for (let i = 0; i < count; i++) {
       const angle = Math.PI * 2 * i / count + (Math.random() - .5) * .035;
       const velocity = baseSpeed * (.48 + Math.random() * 1.2);
@@ -40,7 +40,7 @@
         vy: Math.sin(angle) * velocity,
         hue: rocket.hue + (Math.random() - .5) * 23,
         life, maxLife: life,
-        size: .7 + Math.random() * 1.8,
+        size: 1.15 + Math.random() * 2.0,
         glitter: Math.random() > .56,
         gravity: .026 + Math.random() * .028,
         drag: .986 + Math.random() * .009
@@ -80,12 +80,12 @@
     const flicker = p.glitter ? (.45 + Math.random() * .55) : 1;
     ctx.save();
     ctx.globalAlpha = Math.pow(fade, .72) * flicker;
-    ctx.strokeStyle = `hsl(${p.hue},100%,${63 + Math.random()*18}%)`;
+    ctx.strokeStyle = `hsl(${p.hue},100%,${43 + Math.random()*12}%)`;
     ctx.lineWidth = Math.max(.55, p.size * fade);
-    ctx.shadowBlur = p.glitter ? 11 : 7;
+    ctx.shadowBlur = p.glitter ? 15 : 11;
     ctx.shadowColor = `hsl(${p.hue},100%,68%)`;
     ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
-    ctx.fillStyle = "#fff9e8"; ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(.35,p.size*.48), 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(.35,p.size*.48), 0, Math.PI*2); ctx.fill();
     ctx.restore();
   }
 
@@ -111,8 +111,11 @@
   }
 
   // Fireworks begin as soon as the page loads; the envelope is only for the letter.
-  for (let i = 0; i < 5; i++) setTimeout(launchRocket, i * 430);
-  launchTimer = window.setInterval(launchRocket, 1550);
+  for (let i = 0; i < 9; i++) setTimeout(launchRocket, i * 260);
+  launchTimer = window.setInterval(() => {
+    launchRocket();
+    if (Math.random() > .35) window.setTimeout(launchRocket, 240);
+  }, 930);
   frameId = requestAnimationFrame(animateFireworks);
 
   const birthdayNotes = [
