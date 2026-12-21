@@ -1,7 +1,115 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080611"><title>Happy Birthday Adekunle ❤️</title><link rel="stylesheet" href="style.css"></head>
-<body><canvas id="fireworks"></canvas><div class="grain"></div><main class="stage">
-<header><span>✦ MADE WITH LOVE</span><span>22 · 12 · 2026</span></header>
-<section class="intro" id="intro"><div class="pill">A SURPRISE FOR SOMEONE SPECIAL</div><div class="seal">✧</div><p class="kicker">Today, we celebrate</p><h1>Our one & only<br><em>Adekunle</em></h1><p class="sub">A little surprise for a big brother<br>whose love and support mean the world.</p><button id="open">OPEN YOUR BIRTHDAY SURPRISE <span>✦</span></button><small>Tap to begin the celebration</small></section>
-<section class="reveal hidden" id="reveal"><div class="pill">TODAY IS ALL ABOUT YOU</div><p class="kicker">HAPPY BIRTHDAY</p><h1 class="name">Adekunle<span>!</span></h1><p class="sub">To my best big bro, my blessing,<br>and someone I will always love. ❤️</p><div class="photo-frame"><img src="ade kunle-photo.jpg" alt="Adekunle birthday portrait" onerror="this.style.display='none';this.parentElement.classList.add('photo-placeholder')"><span class="photo-fallback">YOUR BIG BRO ❤️</span></div><button id="envelope" class="envelope"><span>✉</span><b>OPEN YOUR LETTER</b><small>A message from your brother</small></button><article id="letter" class="letter hidden"><div class="letter-head">A LETTER FROM YOUR BROTHER ❤️</div><p>To my best big brother, Adekunle,<br><br>Today is your special day, and I just want to say THANK YOU for everything you have done for us over the years.<br><br>Thank you for your love, your support, your kindness, and for always being there when we needed you. Through the difficult moments, especially after we lost Uncle, you stood by us and showed us what family, love, and true brotherhood really mean.<br><br>Words cannot fully express how much I appreciate everything you have done for us. Your support has meant more to me than you may ever know. I never take your kindness or sacrifices for granted.<br><br>You are more than a big brother to me. You are a blessing, a source of strength, and someone I will always be proud to call my brother.<br><br>I love you so much, and I will continue to love you, appreciate you, and cherish you for the rest of my life.<br><br>May God bless you with long life, good health, happiness, peace, success, and everything your heart desires.<br><br><strong>Happy Birthday to my best big bro, Adekunle! ❤️</strong><br><br>With all my love, always.</p></article><div class="music"><span>♫</span><div><b>Birthday soundtrack</b><small>Soft birthday melody · celebration vibes</small></div><button id="sound">♫ SOUND ON</button></div><p class="music-note">Add your own birthday and Wizkid audio files to the page for playback.</p></section>
-<footer><span>WITH LOVE, ALWAYS</span><span>✦ A BIRTHDAY MEMORY ✦</span></footer></main><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A birthday tribute made with love for Adekunle, the best big brother.">
+  <meta property="og:title" content="Happy Birthday, Adekunle">
+  <meta property="og:description" content="A little surprise for a big brother whose love and support mean the world.">
+  <title>Happy Birthday, Adekunle — 22 December 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Adekunle birthday page">AK <span>/ 01</span></a>
+      <div class="topbar-right"><i></i><span>ONE SPECIAL DAY · 22 DECEMBER 2026</span></div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="red-dot"></span> A BIRTHDAY TRIBUTE <span class="eyebrow-slash">/</span> 22.12.26</div>
+          <p class="micro-label">01 — TODAY, WE CELEBRATE YOU</p>
+          <h1 id="hero-title">Happy Birthday,<br><em>Adekunle.</em></h1>
+          <p class="hero-description">For the brother who has always shown up, stood strong, and made family feel like home.</p>
+          <div class="hero-rule"><span></span><span></span><span></span></div>
+          <div class="hero-meta">
+            <div><small>THE OCCASION</small><strong>YOUR DAY. YOUR MOMENT.</strong></div>
+            <div><small>FROM</small><strong>YOUR VERY GRATEFUL BROTHER</strong></div>
+          </div>
+          <a class="scroll-cue" href="#the-letter"><span class="scroll-line"></span> THERE'S A LITTLE SOMETHING FOR YOU</a>
+        </div>
+
+        <figure class="portrait-card">
+          <div class="portrait-topline"><span>THE BIRTHDAY HONOUREE</span><span>001 / 001</span></div>
+          <img src="./adekunle-photo.webp" alt="Adekunle seated and smiling for his birthday portrait" fetchpriority="high">
+          <figcaption><span>ADEKUNLE</span><span>THE BEST BIG BRO. <b>♥</b></span></figcaption>
+          <span class="portrait-index">22<br>12<br>26</span>
+        </figure>
+        <span class="hero-side-note">A BROTHER. A BLESSING. ALWAYS.</span>
+      </section>
+
+      <section class="letter-section" id="the-letter" aria-labelledby="letter-title">
+        <div class="section-heading">
+          <p class="micro-label">02 — A NOTE FROM THE HEART</p>
+          <h2 id="letter-title">A little envelope.<br><em>A whole lot of love.</em></h2>
+          <p>There's something I've wanted you to hear properly. Open this when you're ready.</p>
+        </div>
+
+        <div class="letter-stage">
+          <button class="envelope-button" id="envelopeButton" type="button" aria-expanded="false" aria-controls="birthdayLetter">
+            <span class="envelope-instruction">A PERSONAL MESSAGE FOR YOU</span>
+            <span class="envelope-art" aria-hidden="true">
+              <span class="envelope-paper"><span>THANK YOU, BIG BRO</span><b>♥</b></span>
+              <span class="envelope-back"></span>
+              <span class="envelope-flap"></span>
+              <span class="envelope-front"></span>
+              <span class="envelope-seal">A</span>
+            </span>
+            <span class="envelope-cta">OPEN YOUR LETTER <b>↗</b></span>
+          </button>
+
+          <article class="letter-card" id="birthdayLetter" hidden aria-live="polite">
+            <div class="letter-card-head"><span>FROM YOUR BROTHER</span><span>WITH LOVE · 22.12.26</span></div>
+            <div class="letter-card-body">
+              <p class="salutation">To my best big brother, Adekunle,</p>
+              <p>Today is your special day, and I just want to take a moment to say <strong>THANK YOU</strong> for everything you have done for us over the years.</p>
+              <p>Thank you for your love, your support, your kindness, and for always being there when we needed you. Through the difficult moments, especially after we lost Uncle, you stood by us and continued to show us what family, love, and true brotherhood really mean.</p>
+              <p>Words cannot fully express how much I appreciate everything you have done for us. Your support has meant more to me than you may ever know. I never take your kindness or the sacrifices you have made for us for granted.</p>
+              <p>You are more than a big brother to me. You are a blessing, a source of strength, and someone I will always be proud to call my brother.</p>
+              <p>I love you so much, and I want you to know that I will continue to love you, appreciate you, and cherish you for the rest of my life.</p>
+              <p>May God bless you with long life, good health, happiness, peace, success, and everything your heart desires. May the years ahead bring you even greater blessings than the years behind you.</p>
+              <p class="closing">Happy Birthday to my best big bro, Adekunle! <span>♥</span></p>
+              <p class="signature">With all my love, always.</p>
+            </div>
+            <div class="letter-card-foot"><span>ALWAYS FAMILY</span><span>✦ 22 / 12 / 2026 ✦</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="soundtrack" id="soundtrack" hidden aria-label="Birthday soundtrack">
+        <div class="soundtrack-heading">
+          <p class="micro-label">03 — THE CELEBRATION SOUNDTRACK</p>
+          <h2>Let's celebrate you.</h2>
+          <p>A soft Happy Birthday melody underneath your celebration track.</p>
+        </div>
+        <div class="soundtrack-grid">
+          <div class="soft-track">
+            <div class="track-icon">♫</div>
+            <div class="track-copy"><strong>Happy Birthday</strong><span>Soft instrumental melody · background</span></div>
+            <button id="birthdaySoundToggle" type="button" class="sound-toggle" aria-pressed="true">PAUSE</button>
+          </div>
+          <div class="wizkid-track">
+            <div class="wizkid-label"><span>NOW PLAYING</span><span>WIZKID / PAKURUMO</span></div>
+            <iframe id="wizkidPlayer" title="Wizkid — Pakurumo official music video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <a href="https://www.youtube.com/watch?v=3S4S-2sMS5w" target="_blank" rel="noopener noreferrer">OPEN WIZKID ON YOUTUBE ↗</a>
+          </div>
+        </div>
+        <p class="audio-note">Your browser may require the envelope tap before audio can play. Fireworks begin automatically when the page loads.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>MADE WITH LOVE, JUST FOR YOU.</span>
+      <span>HAPPY BIRTHDAY, ADEKUNLE <b>♥</b></span>
+    </footer>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
