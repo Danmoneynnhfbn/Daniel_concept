@@ -54,4 +54,70 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify
 @keyframes introProgress{to{transform:scaleX(1)}}
 @keyframes introFadeOut{0%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
 @media(max-width:600px){.intro-cake-wrap{height:235px}.intro-cake{transform:scale(.86)}.intro-scissors{font-size:36px}.intro-label{font-size:9px}.intro-instruction{font-size:8px;padding:0 18px}}
-@media(prefers-reduced-motion:reduce){.birthday-intro{animation:none}.intro-bubbles i,.intro-scissors,.intro-cut-line,.intro-progress i{animation:none}.birthday-intro{display:none}}
+
+
+/* Sticky top navigation with a true compact Spotify embed */
+.topbar{
+ position:sticky;top:0;z-index:15;height:auto;min-height:96px;
+ display:grid;grid-template-columns:minmax(180px,1fr) minmax(280px,390px);
+ align-items:center;gap:22px;padding:10px 0;
+ background:rgba(255,255,255,.97);backdrop-filter:blur(14px);
+ box-shadow:0 8px 24px rgba(40,30,15,.035);
+}
+.brand-date{display:grid;gap:8px;align-content:center;min-width:0}
+.spotify-nav-card{width:100%;min-width:0;padding:5px;background:#fff;border:1px solid #e6e0d5;border-radius:15px;box-shadow:0 8px 26px rgba(30,25,15,.08);overflow:hidden}
+.spotify-nav-player{width:100%;height:80px;min-height:80px;overflow:hidden;border-radius:11px;background:#171717}
+.spotify-nav-player iframe{display:block!important;width:100%!important;height:80px!important;border:0!important;border-radius:11px!important}
+.fireworks-burst{z-index:30!important;opacity:1!important;mix-blend-mode:normal!important}
+.birthday-intro{animation:none;transition:none}
+.birthday-intro.intro-bursting{animation:introLeave .9s ease forwards}
+@keyframes introLeave{0%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+.intro-bubbles i{animation-duration:5.8s;animation-delay:var(--bubble);opacity:0}
+.intro-cake-wrap{height:290px;width:min(86vw,440px)}
+.cake-plate{position:absolute;bottom:41px;left:50%;transform:translateX(-50%);width:330px;max-width:90%;height:17px;border-radius:50%;background:linear-gradient(90deg,#e8dfd2,#fff,#e3d4bc);box-shadow:0 9px 22px #cbb89c40}
+.intro-cake{
+ position:relative;width:270px;height:145px;border-radius:17px 17px 24px 24px;
+ border:1px solid #f3d7ce;
+ background:linear-gradient(to bottom,#fff0e9 0 19%,#e9a3b0 19% 25%,#cf7189 25% 29%,#fff1d8 29% 53%,#e7a2a9 53% 59%,#c96e82 59% 63%,#f5d7a5 63% 100%);
+ box-shadow:0 13px 0 #cb8a8a,0 27px 45px #b88a7540;
+ display:flex;align-items:center;justify-content:center;
+ animation:cakeCutShake 4s ease-in-out forwards;
+}
+.cake-frosting{position:absolute;left:-5px;right:-5px;top:-12px;height:34px;border-radius:50% 50% 20% 20%;background:linear-gradient(180deg,#fffefa,#fbe8e5 75%,#ecc3c3);box-shadow:0 4px 3px #d28c9940}
+.cake-frosting:after{content:"";position:absolute;left:19px;top:19px;width:14px;height:14px;border-radius:0 0 9px 9px;background:#f6dedd;box-shadow:42px 4px 0 #f6dedd,90px -1px 0 #f6dedd,145px 5px 0 #f6dedd,202px 0 0 #f6dedd}
+.cake-candles{position:absolute;left:50%;top:-57px;transform:translateX(-50%);display:flex;gap:31px}
+.cake-candles i{position:relative;width:8px;height:43px;border-radius:3px;background:repeating-linear-gradient(135deg,#fff 0 5px,#d7a45a 5px 8px);box-shadow:0 2px 4px #0002}
+.cake-candles i:before{content:"";position:absolute;top:-13px;left:1px;width:6px;height:12px;border-radius:60% 40% 60% 40%;background:radial-gradient(circle at 45% 70%,#fff3ae 0 18%,#ffbd49 45%,#f17d36 78%);filter:drop-shadow(0 0 7px #ffb347);animation:candleFlame .7s ease-in-out infinite alternate}
+.cake-inscription{position:relative;z-index:2;text-align:center;font:600 11px/1.5 "Space Grotesk";letter-spacing:.12em;color:#9f5261;text-shadow:0 1px #fff}
+.cake-inscription b{font-size:16px;letter-spacing:.16em;color:#b7834b}
+.cake-sprinkles{position:absolute;inset:32px 15px 13px;pointer-events:none}
+.cake-sprinkles i{position:absolute;width:5px;height:2px;border-radius:3px;background:#fff}
+.cake-sprinkles i:nth-child(1){left:12%;top:20%;background:#f7d16b}
+.cake-sprinkles i:nth-child(2){left:82%;top:24%;background:#b68bd4}
+.cake-sprinkles i:nth-child(3){left:22%;top:79%;background:#fff}
+.cake-sprinkles i:nth-child(4){left:71%;top:77%;background:#e56f83}
+.cake-sprinkles i:nth-child(5){left:91%;top:57%;background:#f7d16b}
+.cake-sprinkles i:nth-child(6){left:6%;top:59%;background:#b68bd4}
+.intro-cut-line{top:151px;left:8%;width:84%;height:3px;background:linear-gradient(90deg,transparent,#bd9656 14%,#fff 49%,#bd9656 86%,transparent);box-shadow:0 0 12px #d4a04f80}
+.intro-scissors{top:118px;left:4%;font-size:44px;color:#4b4b4b;animation:scissorsCut 4s cubic-bezier(.35,.1,.25,1) forwards}
+@keyframes scissorsCut{0%{left:3%;top:115px;transform:rotate(-25deg)}45%{left:44%;top:124px;transform:rotate(8deg)}85%,100%{left:88%;top:133px;transform:rotate(24deg)}}
+@keyframes cakeCutShake{0%,47%{transform:translateX(0)}53%{transform:translateX(-4px) rotate(-1deg)}59%{transform:translateX(4px) rotate(1deg)}65%,100%{transform:translateX(0)}}
+@keyframes candleFlame{from{transform:scale(.9) rotate(-5deg)}to{transform:scale(1.12) rotate(7deg)}}
+@media(max-width:760px){
+ .topbar{grid-template-columns:1fr;gap:9px;padding:9px 0 11px;min-height:0}
+ .brand-date{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .top-date{font-size:8px;white-space:nowrap}
+ .spotify-nav-card{max-width:none}
+ .spotify-nav-player{height:80px}
+ .intro-cake-wrap{height:255px}
+ .cake-plate{bottom:31px;width:300px}
+ .intro-cake{transform:scale(.88)}
+ .intro-scissors{font-size:40px}
+ .intro-cut-line{top:132px}
+ @keyframes scissorsCut{0%{left:3%;top:101px;transform:rotate(-25deg)}45%{left:44%;top:110px;transform:rotate(8deg)}85%,100%{left:88%;top:119px;transform:rotate(24deg)}}
+}
+@media(prefers-reduced-motion:reduce){
+ /* Keep the requested four-second opening functional; only soften nonessential page motion. */
+ html{scroll-behavior:auto}
+ .birthday-intro,.intro-scissors,.intro-cut-line,.intro-progress i,.intro-bubbles i,.intro-cake{animation-duration:4s!important}
+}
