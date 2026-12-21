@@ -9,3 +9,11 @@
 @media(max-width:920px){.hero{grid-template-columns:minmax(0,1fr) minmax(290px,.8fr);gap:30px;min-height:610px}.hero h1{font-size:clamp(49px,7.5vw,76px)}.portrait-card img{height:450px}.letter-section{grid-template-columns:1fr;gap:35px}.section-heading>p:last-child{max-width:520px}.letter-stage{grid-template-columns:minmax(200px,.65fr) minmax(0,1.35fr)}}
 @media(max-width:640px){.topbar{height:64px}.topbar-right{font-size:8px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:36px;padding:60px 0 70px;min-height:0}.hero h1{font-size:clamp(54px,13vw,78px)}.hero-description{font-size:15px}.portrait-card{justify-self:center;width:min(100%,420px);margin-right:10px}.portrait-card img{height:min(116vw,500px)}.hero-side-note{right:-11px;bottom:40px}.letter-section{padding:58px 0 65px}.section-heading h2,.soundtrack-heading h2{font-size:clamp(36px,10vw,50px)}.letter-stage{grid-template-columns:1fr;gap:25px}.envelope-button{max-width:340px;margin:0 auto}.letter-card{padding:22px}.letter-card-body{font-size:12px}.letter-card-head,.letter-card-foot{font-size:8px}.soundtrack{padding:55px 0 60px}.soundtrack-grid{grid-template-columns:1fr}.wizkid-track{max-width:100%}.footer{font-size:8px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.music-shortcuts{display:grid;gap:12px;margin-top:22px;max-width:640px}
+.music-link{display:flex;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.035em;text-decoration:none;transition:transform .2s,border-color .2s}
+.music-link:hover{transform:translateY(-2px);border-color:var(--red)}
+.music-link>span{font:24px "Space Grotesk";color:var(--red)}
+.music-link>b{margin-left:auto;color:var(--red)}
+.music-link small{color:#777;font-size:8px}
+.album-link{color:var(--red);font:500 9px "JetBrains Mono",monospace;letter-spacing:.05em;padding:3px 0}
