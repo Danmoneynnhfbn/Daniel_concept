@@ -19,7 +19,13 @@ function Fireworks(){
  return <canvas ref={ref} className="fireworks" aria-hidden="true"/>;
 }
 
+function BirthdayIntro({onComplete}){
+ useEffect(()=>{const timer=setTimeout(onComplete,4000);return()=>clearTimeout(timer)},[onComplete]);
+ return <div className="birthday-intro" role="presentation"><div className="intro-bubbles">{Array.from({length:24},(_,i)=><i key={i} style={{"--bubble":`${i*1.7}s`,"--left":`${(i*37)%100}%`,"--size":`${12+(i*13)%34}px`}}/>)}</div><div className="intro-label">A LITTLE CELEBRATION FOR ADEKUNLE</div><div className="intro-cake-wrap"><div className="intro-cake"><span className="cake-top">🎂</span><span className="cake-message">HAPPY BIRTHDAY</span></div><div className="intro-cut-line"/><span className="intro-scissors">✂</span></div><p className="intro-instruction">SCISSORS CUTTING THE CAKE · LET THE CELEBRATION BEGIN</p><div className="intro-progress"><i/></div><div className="intro-foot">22 DECEMBER 2026 <span>✦</span> ADEKUNLE</div></div>;
+}
+
 function App(){
+ const[introDone,setIntroDone]=useState(false);
  const[letterOpen,setLetterOpen]=useState(false),[soundReady,setSoundReady]=useState(false),[pianoOn,setPianoOn]=useState(false);
  const audio=useRef(null),timers=useRef([]),spotifyFrame=useRef(null);
  const stopPiano=()=>{timers.current.forEach(clearTimeout);timers.current=[];if(audio.current){audio.current.close();audio.current=null}setPianoOn(false)};
@@ -36,7 +42,7 @@ function App(){
   return()=>{document.removeEventListener("pointerdown",onFirstTap);timers.current.forEach(clearTimeout);audio.current?.close()};
  },[]);
  const togglePiano=e=>{e.stopPropagation();pianoOn?stopPiano():startPiano()};
- return <><Fireworks/><div className="ambient ambient-one"/><div className="ambient ambient-two"/><div className="site">
+ return <><Fireworks/>{!introDone&&<BirthdayIntro onComplete={()=>setIntroDone(true)}/>}<div className="ambient ambient-one"/><div className="ambient ambient-two"/><div className="site">
  <header className="topbar"><div className="monogram">A<span>.</span>K</div><div className="top-date"><i/> A DAY MADE FOR YOU <b>·</b> 22 DECEMBER 2026</div><nav className="music-nav" aria-label="Birthday soundtrack"><a href="#music"><span>♫</span> BIRTHDAY SOUNDTRACK</a><a className="nav-play" href="https://open.spotify.com/track/5FG7Tl93LdH117jEKYl3Cm" target="_blank" rel="noreferrer">ESSENCE · PLAY ↗</a></nav></header>
  <main>
   <section className="hero"><div className="hero-copy"><div className="eyebrow"><span>THE BIRTHDAY EDITION</span><i/> 22.12.2026</div><p className="overline">FOR MY BIG BROTHER</p><h1>Happy Birthday,<br/><em>Adekunle.</em></h1><p className="intro-copy">For the brother who has always shown up, stood strong, and made family feel like home.</p><div className="gold-rule"><span/><span/><span/></div><div className="hero-details"><div><small>THE OCCASION</small><b>YOUR DAY. YOUR MOMENT.</b></div><div><small>FROM</small><b>YOUR VERY GRATEFUL BROTHER</b></div></div><a className="letter-cue" href="#letter"><span/> THERE IS A LITTLE SOMETHING FOR YOU <b>↓</b></a></div>
