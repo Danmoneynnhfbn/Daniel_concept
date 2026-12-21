@@ -1,4 +1,4 @@
-name: Deploy Adekunle Birthday Site to GitHub Pages
+name: Build React Birthday Site and Deploy to GitHub Pages
 on:
   push:
     branches: [main]
@@ -18,10 +18,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare static birthday site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install React dependencies
+        working-directory: adekunle-birthday
+        run: npm install
+      - name: Build production React assets
+        working-directory: adekunle-birthday
+        run: npm run build
+      - name: Prepare Pages artifact
         run: |
           mkdir -p _site
-          cp -R adekunle-birthday/. _site/
+          cp -R adekunle-birthday/dist/. _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
