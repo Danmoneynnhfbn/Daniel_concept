@@ -66,43 +66,21 @@ function App(){
  const startPiano=()=>{if(audio.current)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=new AC();audio.current=ac;ac.resume();const playLine=()=>{if(!audio.current)return;const at=ac.currentTime;NOTES.forEach((f,i)=>{let o=ac.createOscillator(),h=ac.createOscillator(),g=ac.createGain(),hg=ac.createGain(),t=at+i*.43;o.type="triangle";o.frequency.setValueAtTime(f,t);h.type="sine";h.frequency.setValueAtTime(f*2,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.011,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.39);hg.gain.setValueAtTime(.0001,t);hg.gain.exponentialRampToValueAtTime(.0018,t+.02);hg.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(ac.destination);h.connect(hg);hg.connect(ac.destination);o.start(t);o.stop(t+.42);h.start(t);h.stop(t+.3)});timers.current.push(setTimeout(playLine,NOTES.length*430+1100))};playLine();setPianoOn(true)};
  const unlock=()=>{setSoundReady(true);if(!audio.current)startPiano()};
  useEffect(()=>{
-  let mounted=true;
-  window.onSpotifyIframeApiReady=(IFrameAPI)=>{
-   if(!mounted||!spotifyHost.current)return;
-   IFrameAPI.createController(spotifyHost.current,{uri:"spotify:track:5FG7Tl93LdH117jEKYl3Cm",width:"100%",height:"80"},controller=>{
-    if(!mounted){controller.destroy?.();return;}
-    spotifyController.current=controller;
-    controller.addListener("playback_started",()=>{
-     hasInteracted.current=true;setSpotifyPlaying(true);stopPiano();
-    });
-    controller.addListener("playback_update",event=>{
-     const playing=!event.data.isPaused;
-     setSpotifyPlaying(playing);
-     if(playing){hasInteracted.current=true;stopPiano();}
-     else if(hasInteracted.current){startPiano();}
-    });
-   });
-  };
-  const script=document.createElement("script");
-  script.src="https://open.spotify.com/embed/iframe-api/v1";script.async=true;
-  document.body.appendChild(script);
   const onFirstTap=()=>{
    hasInteracted.current=true;setSoundReady(true);
    if(!spotifyPlaying)startPiano();
   };
   document.addEventListener("pointerdown",onFirstTap,{once:true,passive:true});
   return()=>{
-   mounted=false;document.removeEventListener("pointerdown",onFirstTap);
+   document.removeEventListener("pointerdown",onFirstTap);
    timers.current.forEach(clearTimeout);audio.current?.close();
-   spotifyController.current?.destroy?.();spotifyController.current=null;
-   window.onSpotifyIframeApiReady=null;
   };
  },[]);
  const togglePiano=e=>{e.stopPropagation();pianoOn?stopPiano():startPiano()};
  return <><Fireworks/>{!introDone&&<BirthdayIntro onComplete={()=>setIntroDone(true)}/>}<div className="ambient ambient-one"/><div className="ambient ambient-two"/><div className="site">
  <header className="topbar">
   <div className="brand-date"><div className="monogram">A<span>.</span>K</div><div className="top-date"><i/> A DAY MADE FOR YOU <b>·</b> 22 DECEMBER 2026</div></div>
-  <div className="spotify-nav-card"><div className="spotify-nav-kicker"><span>SPOTIFY · BIRTHDAY SOUNDTRACK</span><span>WIZKID × TEMS</span></div><div className="spotify-nav-player" ref={spotifyHost}/><a className="spotify-open" href="https://open.spotify.com/track/5FG7Tl93LdH117jEKYl3Cm" target="_blank" rel="noreferrer">OPEN IN SPOTIFY ↗</a></div>
+  <div className="spotify-nav-card"><div className="spotify-nav-kicker"><span>SPOTIFY · BIRTHDAY SOUNDTRACK</span><span>WIZKID × TEMS</span></div><iframe className="spotify-nav-player" title="Spotify birthday soundtrack: Essence by Wizkid and Tems" src="https://open.spotify.com/embed/track/5FG7Tl93LdH117jEKYl3Cm?utm_source=generator&theme=0" loading="eager" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" /><a className="spotify-open" href="https://open.spotify.com/track/5FG7Tl93LdH117jEKYl3Cm" target="_blank" rel="noreferrer">OPEN IN SPOTIFY ↗</a></div>
  </header>
  <main>
   <section className="hero"><div className="hero-copy"><div className="eyebrow"><span>THE BIRTHDAY EDITION</span><i/> 22.12.2026</div><p className="overline">FOR MY BIG BROTHER</p><h1>Happy Birthday,<br/><em>Adekunle.</em></h1><p className="intro-copy">For the brother who has always shown up, stood strong, and made family feel like home.</p><div className="gold-rule"><span/><span/><span/></div><div className="hero-details"><div><small>THE OCCASION</small><b>YOUR DAY. YOUR MOMENT.</b></div><div><small>FROM</small><b>YOUR VERY GRATEFUL BROTHER</b></div></div><a className="letter-cue" href="#letter"><span/> THERE IS A LITTLE SOMETHING FOR YOU <b>↓</b></a></div>
